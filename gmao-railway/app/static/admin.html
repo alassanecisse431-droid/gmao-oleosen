@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Utilisateurs — GMAO OLEOSEN</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"><style>
+/* Concept : poste de conduite de maintenance. Barre latérale sombre, zone de travail claire, codes équipement en mono comme sur les repères de l'usine.
+   Mobile : la barre devient un bandeau d'onglets collant en haut. */
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #f5f7f9;
+  --ink: #101c28;
+  --muted: #566574;
+  --line: #d8dfe6;
+  --nav: #101b26;
+  --nav-fg: #b9c6d3;
+  --nav-on: #ffffff;
+  --brand: #d9010e;
+  --action: #17354f;
+  --action-fg: #ffffff;
+  --focus: #1c6fd0;
+  --now: #fff6dc;
+  --ok: #17795a;       --ok-bg: #d9f0e6;
+  --late: #b3261e;     --late-bg: #fbe2df;
+  --due: #a35a00;      --due-bg: #fdeacb;
+  --plan: #3b5f86;     --plan-bg: #e1ebf6;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b131b; --surface: #121d28; --surface-2: #172532; --ink: #e5ecf2; --muted: #93a3b2; --line: #263645;
+    --nav: #081018; --nav-fg: #9fb0bf; --action: #6aa6e3; --action-fg: #07121c; --focus: #7db4ee; --now: #2a2410;
+    --ok: #4cc9a0; --ok-bg: #12352b; --late: #ff8f85; --late-bg: #3b1b19; --due: #f3b45a; --due-bg: #392b10; --plan: #8fb7e8; --plan-bg: #172c42;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b131b; --surface: #121d28; --surface-2: #172532; --ink: #e5ecf2; --muted: #93a3b2; --line: #263645;
+  --nav: #081018; --nav-fg: #9fb0bf; --action: #6aa6e3; --action-fg: #07121c; --focus: #7db4ee; --now: #2a2410;
+  --ok: #4cc9a0; --ok-bg: #12352b; --late: #ff8f85; --late-bg: #3b1b19; --due: #f3b45a; --due-bg: #392b10; --plan: #8fb7e8; --plan-bg: #172c42;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body); }
+.wrap { min-height: 100vh; display: grid; place-items: center; padding: 16px; background: var(--nav); }
+.card { width: min(420px, 100%); background: var(--surface); border-radius: 12px; padding: 24px; display: grid; gap: 12px; }
+.plate { display: block; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.plate img { display: block; width: 100%; height: auto; }
+h1 { font: 700 1.5rem/1.1 var(--f-display); margin: 4px 0 0; } h2 { font: 700 1.1rem/1.2 var(--f-display); margin: 0 0 8px; }
+p { margin: 0; color: var(--muted); } label { font-weight: 600; font-size: 13.5px; display: block; margin-bottom: 4px; }
+input, select { width: 100%; min-height: 44px; padding: 8px 11px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 16px; }
+.btn { min-height: 46px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--action); color: var(--action-fg); font: 600 16px var(--f-body); cursor: pointer; }
+.btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.btn.sm { min-height: 36px; font-size: 13.5px; padding: 0 10px; }
+.chk { display: flex; gap: 8px; align-items: center; font-weight: 400; } .chk input { width: 18px; height: 18px; min-height: 0; }
+.err { color: var(--late); min-height: 1.4em; font-size: 14px; } .ok { color: var(--ok); }
+.notice { background: var(--due-bg); color: var(--due); padding: 10px 12px; border-radius: 6px; font-size: 14px; }
+a { color: var(--action); }
+.page { max-width: 1000px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 16px; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.tw { overflow-x: auto; } table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; } th { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+td select, td input { min-height: 36px; font-size: 14px; } .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; align-items: end; }
+.tag { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--plan-bg); color: var(--plan); } .tag.off { background: var(--late-bg); color: var(--late); }
+</style></head><body><div class="page">
+<div class="bar"><h1>Utilisateurs</h1><div class="row"><a href="/">← Retour à la GMAO</a><a href="/logout">Se déconnecter</a></div></div>
+<div class="panel"><h2>Ajouter un utilisateur</h2>
+<form id="nf" class="grid2" autocomplete="off">
+ <div><label for="nu">Identifiant</label><input id="nu" required minlength="3"></div>
+ <div><label for="nn">Nom complet</label><input id="nn" required></div>
+ <div><label for="nr">Rôle</label><select id="nr"></select></div>
+ <div><label for="np">Mot de passe provisoire</label><input id="np" type="text" autocomplete="off" required minlength="10"></div>
+ <div><button class="btn" type="submit">Créer</button></div>
+</form><div class="err" id="ne" role="alert"></div>
+<p>L'utilisateur devra choisir son propre mot de passe à la première connexion.</p></div>
+<div class="panel"><h2>Comptes</h2><div class="tw"><table><thead><tr><th>Identifiant</th><th>Nom</th><th>Rôle</th><th>État</th><th>Dernière connexion</th><th>Actions</th></tr></thead><tbody id="tb"></tbody></table></div><div class="err" id="te" role="alert"></div></div>
+<div class="panel"><h2>Droits par rôle</h2><div class="tw"><table><thead><tr><th>Rôle</th><th>Ce qu'il peut faire</th></tr></thead><tbody>
+<tr><td>Administrateur</td><td>Tout, y compris gérer les comptes et consulter le journal d'activité.</td></tr>
+<tr><td>Responsable maintenance</td><td>Toutes les données : équipements, équipe, planning, interventions, DI, pièces, suppressions.</td></tr>
+<tr><td>Technicien</td><td>Saisir interventions (et les rouvrir), DI, historique et pièces. Ne modifie pas équipements, équipe ni réglages.</td></tr>
+<tr><td>Lecteur</td><td>Consultation uniquement.</td></tr></tbody></table></div></div>
+<div class="panel"><h2>Journal d'activité</h2><div class="tw"><table><thead><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Élément</th><th>Adresse</th></tr></thead><tbody id="ab"></tbody></table></div></div>
+</div><script>
+var $=function(i){return document.getElementById(i)}, csrf="", ROLES=[];
+function E(tag,attrs,kids){var e=document.createElement(tag);for(var k in (attrs||{})){if(k==="text")e.textContent=attrs[k];else if(k==="class")e.className=attrs[k];else e.setAttribute(k,attrs[k])}(kids||[]).forEach(function(c){e.appendChild(c)});return e}
+function api(m,u,b){return fetch(u,{method:m,credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF":csrf},body:b?JSON.stringify(b):undefined}).then(function(r){
+ if(r.status===401){location.href="/";throw 0}return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw(typeof j.detail==="string"?j.detail:"Données invalides.");return j})})}
+function fmt(s){if(!s)return"—";var d=new Date(s);return d.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}
+function roleSel(cur){var s=E("select");ROLES.forEach(function(r){var o=E("option",{value:r.id,text:r.label});if(r.id===cur)o.selected=true;s.appendChild(o)});return s}
+function load(){api("GET","/api/users").then(function(d){ROLES=d.roles;if(!$("nr").options.length)ROLES.forEach(function(r){$("nr").appendChild(E("option",{value:r.id,text:r.label}))});
+ var tb=$("tb");tb.textContent="";d.users.forEach(function(u){
+  var sel=roleSel(u.role);sel.addEventListener("change",function(){patch(u.id,{role:sel.value})});
+  var pw=E("input",{type:"text",placeholder:"Nouveau mot de passe",autocomplete:"off"});pw.style.maxWidth="170px";
+  var rb=E("button",{class:"btn ghost sm",type:"button",text:"Réinitialiser"});rb.addEventListener("click",function(){if(!pw.value){pw.focus();return}patch(u.id,{password:pw.value})});
+  var ab=E("button",{class:"btn ghost sm",type:"button",text:u.active?"Désactiver":"Réactiver"});ab.addEventListener("click",function(){patch(u.id,{active:!u.active})});
+  tb.appendChild(E("tr",{},[E("td",{text:u.username}),E("td",{text:u.full_name}),E("td",{},[sel]),
+   E("td",{},[E("span",{class:"tag"+(u.active?"":" off"),text:u.active?(u.must_change?"actif · à changer":"actif"):"désactivé"})]),E("td",{text:fmt(u.last_login)}),
+   E("td",{},[E("div",{class:"row"},[pw,rb,ab])])]))});
+ });
+ api("GET","/api/audit?limit=100").then(function(d){var ab=$("ab");ab.textContent="";d.events.forEach(function(e){ab.appendChild(E("tr",{},[E("td",{text:fmt(e.ts)}),E("td",{text:e.username||"—"}),E("td",{text:e.action}),E("td",{text:[e.col,e.doc_id,e.detail].filter(Boolean).join(" · ")}),E("td",{text:e.ip||""})]))})})}
+function patch(id,b){$("te").textContent="";api("PATCH","/api/users/"+id,b).then(load).catch(function(m){$("te").textContent=m;load()})}
+$("nf").addEventListener("submit",function(e){e.preventDefault();$("ne").textContent="";
+ api("POST","/api/users",{username:$("nu").value.trim(),full_name:$("nn").value,role:$("nr").value,password:$("np").value}).then(function(){$("nf").reset();load()}).catch(function(m){$("ne").textContent=m})});
+fetch("/api/auth/me",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(m){csrf=m.csrf;if(m.role!=="admin"){location.href="/";return}load()});
+</script></body></html>

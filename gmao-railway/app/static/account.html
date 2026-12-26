@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mon compte — GMAO OLEOSEN</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"><style>
+/* Concept : poste de conduite de maintenance. Barre latérale sombre, zone de travail claire, codes équipement en mono comme sur les repères de l'usine.
+   Mobile : la barre devient un bandeau d'onglets collant en haut. */
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #f5f7f9;
+  --ink: #101c28;
+  --muted: #566574;
+  --line: #d8dfe6;
+  --nav: #101b26;
+  --nav-fg: #b9c6d3;
+  --nav-on: #ffffff;
+  --brand: #d9010e;
+  --action: #17354f;
+  --action-fg: #ffffff;
+  --focus: #1c6fd0;
+  --now: #fff6dc;
+  --ok: #17795a;       --ok-bg: #d9f0e6;
+  --late: #b3261e;     --late-bg: #fbe2df;
+  --due: #a35a00;      --due-bg: #fdeacb;
+  --plan: #3b5f86;     --plan-bg: #e1ebf6;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b131b; --surface: #121d28; --surface-2: #172532; --ink: #e5ecf2; --muted: #93a3b2; --line: #263645;
+    --nav: #081018; --nav-fg: #9fb0bf; --action: #6aa6e3; --action-fg: #07121c; --focus: #7db4ee; --now: #2a2410;
+    --ok: #4cc9a0; --ok-bg: #12352b; --late: #ff8f85; --late-bg: #3b1b19; --due: #f3b45a; --due-bg: #392b10; --plan: #8fb7e8; --plan-bg: #172c42;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b131b; --surface: #121d28; --surface-2: #172532; --ink: #e5ecf2; --muted: #93a3b2; --line: #263645;
+  --nav: #081018; --nav-fg: #9fb0bf; --action: #6aa6e3; --action-fg: #07121c; --focus: #7db4ee; --now: #2a2410;
+  --ok: #4cc9a0; --ok-bg: #12352b; --late: #ff8f85; --late-bg: #3b1b19; --due: #f3b45a; --due-bg: #392b10; --plan: #8fb7e8; --plan-bg: #172c42;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body); }
+.wrap { min-height: 100vh; display: grid; place-items: center; padding: 16px; background: var(--nav); }
+.card { width: min(420px, 100%); background: var(--surface); border-radius: 12px; padding: 24px; display: grid; gap: 12px; }
+.plate { display: block; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.plate img { display: block; width: 100%; height: auto; }
+h1 { font: 700 1.5rem/1.1 var(--f-display); margin: 4px 0 0; } h2 { font: 700 1.1rem/1.2 var(--f-display); margin: 0 0 8px; }
+p { margin: 0; color: var(--muted); } label { font-weight: 600; font-size: 13.5px; display: block; margin-bottom: 4px; }
+input, select { width: 100%; min-height: 44px; padding: 8px 11px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 16px; }
+.btn { min-height: 46px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--action); color: var(--action-fg); font: 600 16px var(--f-body); cursor: pointer; }
+.btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.btn.sm { min-height: 36px; font-size: 13.5px; padding: 0 10px; }
+.chk { display: flex; gap: 8px; align-items: center; font-weight: 400; } .chk input { width: 18px; height: 18px; min-height: 0; }
+.err { color: var(--late); min-height: 1.4em; font-size: 14px; } .ok { color: var(--ok); }
+.notice { background: var(--due-bg); color: var(--due); padding: 10px 12px; border-radius: 6px; font-size: 14px; }
+a { color: var(--action); }
+.page { max-width: 1000px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 16px; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.tw { overflow-x: auto; } table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; } th { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+td select, td input { min-height: 36px; font-size: 14px; } .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; align-items: end; }
+.tag { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--plan-bg); color: var(--plan); } .tag.off { background: var(--late-bg); color: var(--late); }
+</style></head><body><div class="wrap"><form class="card" id="f" autocomplete="off">
+<span class="plate"><img src="/assets/logo.png" alt="OLEOSEN"></span>
+<h1>Mon compte</h1>
+<p id="who"></p>
+<div class="notice" id="force" hidden>Pour des raisons de sécurité, choisissez un nouveau mot de passe avant de continuer.</div>
+<div><label for="o">Mot de passe actuel</label><input id="o" type="password" autocomplete="current-password" required></div>
+<div><label for="n">Nouveau mot de passe (10 caractères minimum, lettres et chiffres)</label><input id="n" type="password" autocomplete="new-password" required minlength="10"></div>
+<div><label for="n2">Répéter le nouveau mot de passe</label><input id="n2" type="password" autocomplete="new-password" required></div>
+<div class="err" id="e" role="alert"></div>
+<button class="btn" type="submit">Changer le mot de passe</button>
+<div class="row"><a href="/" id="back">← Retour à la GMAO</a><span style="flex:1"></span><a href="/logout">Se déconnecter</a></div>
+</form></div><script>
+var $=function(i){return document.getElementById(i)}, csrf="";
+var force=/force=1/.test(location.search);
+fetch("/api/auth/me",{credentials:"same-origin"}).then(function(r){if(r.status===401){location.href="/";return null}return r.json()}).then(function(m){
+ if(!m)return; csrf=m.csrf; $("who").textContent=m.full_name+" · "+m.role_label+" · identifiant « "+m.username+" »";
+ if(m.must_change||force){$("force").hidden=false;$("back").hidden=m.must_change}});
+$("f").addEventListener("submit",function(e){e.preventDefault();$("e").className="err";$("e").textContent="";
+ if($("n").value!==$("n2").value){$("e").textContent="Les deux nouveaux mots de passe ne sont pas identiques.";return}
+ fetch("/api/auth/password",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF":csrf},body:JSON.stringify({old:$("o").value,new:$("n").value})})
+ .then(function(r){return r.json().catch(function(){return{}}).then(function(j){
+  if(r.ok){$("e").className="err ok";$("e").textContent="Mot de passe modifié.";setTimeout(function(){location.href="/"},900)}
+  else $("e").textContent=typeof j.detail==="string"?j.detail:"Données invalides."})})});
+</script></body></html>
